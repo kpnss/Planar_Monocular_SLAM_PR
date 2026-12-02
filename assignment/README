@@ -53,3 +53,4 @@ Hints:
 - develop each component independently and use the groudtruth for testing
 - when everything is working put all together and create your Planar Monocular SLAM
 - the better will be the inital guess the better you final estimate after BA
+

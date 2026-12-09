@@ -62,7 +62,7 @@ Files in `assignment/data/`:
 1. Takes the pose of frames `i` and `j` (ground truth or odometry);
 2. Builds the camera-to-world transforms `T_wc = T_wr * T_rc`, using `v2t`;
 3. Computes the relative transform `X = inv(T_wc_j) * T_wc_i` (camera i to camera j);
-4. Skips the pair if the baseline is smaller than `min_base` (happened for frames 50 and 51 
+4. Skips the pair if the baseline is smaller than `min_base` (happened in testing for adjacent frames 50 and 51 
    where relative displacement was just 5cm and rays did not meet);
 5. Finds the landmark ids visible in both frames with `intersect`, keeping the pixel order
    consistent with the ids;

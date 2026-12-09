@@ -1,3 +1,5 @@
+1;
+
 source("load_data.m");
 
 D = load_all("assignment/data", "trajectory.dat");

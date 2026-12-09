@@ -12,7 +12,7 @@ function cam = load_camera(filepath)
     if ~ischar(c_line), break; end          % end of file
     elements = strsplit(strtrim(c_line));   % split on whitespace
     switch(elements{1})
-      case 'camera'                          % "camera matrix:"
+      case 'camera'                          % camera matrix
         cam.K = zeros(3,3);
         for r = 1:3
           cam.K(r,:) = str2double(strsplit(strtrim(fgetl(fid))));
@@ -43,7 +43,7 @@ function m = load_meas(filepath)
   m.seq  = -1;
   m.gt   = [];
   m.odom = [];
-  m.pts  = [];                       % rows: [cur_id actual_id col row]
+  m.pts  = [];                       
   while true
     c_line = fgetl(fid);
     if ~ischar(c_line), break; end

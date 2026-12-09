@@ -1,15 +1,6 @@
 1;
 
-function pixel = projectPoint(Pc, K)
-
-    p = K * Pc;
-
-    pixel = [
-        p(1) / p(3);
-        p(2) / p(3)
-    ];
-
-end
+% the ProjectPoint function is taken from the course material file on projective geometry
 
 function ray = backProject(pixel, K)
 

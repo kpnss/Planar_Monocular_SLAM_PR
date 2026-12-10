@@ -7,4 +7,4 @@ for k = 1:numel(ids)
   gtp = D.world(D.world(:,1)==ids(k), 2:4)';
   e3(k) = norm(Pw(:,k) - gtp);
 end
-printf("median %.3f  90%% %.3f  max %.3f  >0.5m: %d of %d\n", median(e3), prctile(e3,90), max(e3), sum(e3>0.5), numel(e3));
+printf("median %.3f mean %.3f  90%% %.3f  max %.3f  >0.5m: %d of %d\n", median(e3), mean(e3), max(e3), sum(e3>0.5), numel(e3));

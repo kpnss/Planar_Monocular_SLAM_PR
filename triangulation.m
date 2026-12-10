@@ -1,8 +1,4 @@
 1;
-%root = "../UNI/proj_pr/Planar_Monocular_SLAM_PR";
-
-% Add project and repository paths
-%addpath(root);
 
 source "assignment/tools/utilities/geometry_helpers_3d.m"   % v2t, skew
 source "epipolar.m"              % triangulatePoints 

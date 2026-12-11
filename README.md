@@ -170,7 +170,7 @@ The following results were obtained by evaluating the basic and robust landmark 
 | Odometry | Basic | 793 | 1.031 | 1.365 | 7.594 | 762 |
 | Odometry | Robust | 584 | 0.766 | 0.862 | 5.091 | 472 |
 
-Also **computational time** drops with the robust aggregation: from ~35s to ~10. **70% less**
+Also **computational time** drops with the robust aggregation: from ~35s to ~10. **70% less**.
 
 **Observations:**
 
@@ -181,6 +181,9 @@ Also **computational time** drops with the robust aggregation: from ~35s to ~10.
 - The two estimators are evaluated on different sets of landmarks (793 vs 584 with odometry), so part of the improvement of the robust version may come from discarding the hardest landmarks.
 
 These results suggest that odometry inaccuracies are the main limitation of the initial map. Robust filtering improves the estimates but cannot compensate for systematic errors in the camera poses.
+
+![Estimated map](figures/estimate_map.png)
+Map showing landmarks estimation and the error wrt ground truth. The esteem has been done with the robust function, pruning less valuable estimations. 
 
 ## Next steps
 1. **Evaluate aggregation methods:** develop Least Squares aggregation;

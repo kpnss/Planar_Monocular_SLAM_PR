@@ -47,6 +47,11 @@ function [ids_ok, P_w, err] = triangulatePair(D, i, j, use_gt=false, min_base=0.
   keep = (P(3,:) > D.cam.z_near) & (P(3,:) < D.cam.z_far);
   P = P(:,keep); e = e(keep); ok_idx = ok_idx(keep);
 
+  Pj = X(1:3,:) * [P; ones(1, columns(P))];      % same points in camera j frame
+  keep = (P(3,:)  > D.cam.z_near) & (P(3,:)  < D.cam.z_far) & ...
+        (Pj(3,:) > D.cam.z_near) & (Pj(3,:) < D.cam.z_far);
+  P = P(:,keep); e = e(keep); ok_idx = ok_idx(keep);
+
   P_w    = Ti(1:3,:) * [P; ones(1,size(P,2))];   % cam i frame -> world
   ids_ok = ids(ok_idx)';
   err    = e;

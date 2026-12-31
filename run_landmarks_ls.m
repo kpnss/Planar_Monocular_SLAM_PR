@@ -1,10 +1,9 @@
 1;
 % method_b.m  -- driver for method b (rays closed form + pixel LS, poses fixed)
-% Same structure as TotalLeastSquares.m. Run it from the project root.
+% Same structure as TotalLeastSquares.m. 
 
 source "load_data.m";
-source "init_landmarks_ls.m";   % sources geometry helpers + indices, defines linearizeProjections
-source "tests/report_landmarks.m";    % sources report function
+source "assignment/tools/utilities/total_ls/total_least_squares_projections.m";   % sources geometry helpers + indices, defines linearizeProjections
 
 global K; global image_rows; global image_cols;
 global pose_dim; global landmark_dim;
@@ -30,14 +29,6 @@ function [XL, chi_stats, num_inliers] = doLandmarkLS(XR, XL, Zp, associations, .
     XL += reshape(dx, landmark_dim, num_landmarks);              % boxPlus for landmarks
   endfor
 endfunction
-
-######################################## PARAMETERS ########################################
-if !exist("use_gt"),           use_gt = false;                  endif   % true: ground-truth poses
-if !exist("data_folder"),      data_folder = "assignment/data"; endif
-if !exist("damping"),          damping = 1e-3;                  endif
-if !exist("kernel_threshold"), kernel_threshold = 1e4;          endif   % squared pixels (~1e2 with gt poses)
-if !exist("num_iterations"),   num_iterations = 15;             endif
-if !exist("min_rcond"),        min_rcond = 1e-4;                endif
 
 ######################################## LOAD DATA ########################################
 D = load_all(data_folder, "trajectory.dat");

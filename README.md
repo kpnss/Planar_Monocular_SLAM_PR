@@ -41,7 +41,6 @@ Landmark IDs are given, so no Data Association is required.
 | `camera_model.m` | | `backProject` (pixel to unit ray). Not used by the current pipeline |
 | `triangulation.m` | | `pose2T` and `triangulatePair` |
 | `init_landmarks.m` | | Triangulation landmark estimation: `estimateLandmarks` and `estimateLandmarksRobust` |
-| `init_landmarks_ls.m` | deeply inspired by course material (modified) | Least squares landmark estimation, pixel measurements: `projectionErrorAndJacobian` and `linearizeProjections`, from the professor's `total_least_squares_projections.m` |
 | `report_landmarks.m` | | `reportHeader` and `report`: evaluation of a landmark map against `world.dat`, with the same metrics for both methods |
 | `plot_methods_overlap.m` | | Top view overlapping the maps of the two methods and the ground truth |
 | `epipolar.m` | course material (small changes) | Triangulation and epipolar geometry functions |

@@ -43,10 +43,6 @@ function [ids_ok, P_w, err] = triangulatePair(D, i, j, use_gt=false, min_base=0.
   [n, P, e, ok_idx] = triangulatePoints(D.cam.K, X, pix_i, pix_j);
   if n == 0, return; endif
 
-  % keep points with sensible depth in cam i
-  keep = (P(3,:) > D.cam.z_near) & (P(3,:) < D.cam.z_far);
-  P = P(:,keep); e = e(keep); ok_idx = ok_idx(keep);
-
   Pj = X(1:3,:) * [P; ones(1, columns(P))];      % same points in camera j frame
   keep = (P(3,:)  > D.cam.z_near) & (P(3,:)  < D.cam.z_far) & ...
         (Pj(3,:) > D.cam.z_near) & (Pj(3,:) < D.cam.z_far);

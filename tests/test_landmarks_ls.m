@@ -3,7 +3,7 @@
 % Same structure as TotalLeastSquares.m. Run it from the project root.
 
 source "load_data.m";
-source "init_landmarks_ls.m";   % sources geometry helpers + indices, defines linearizeProjections
+source "run_landmarks_ls.m";   % sources geometry helpers + indices, defines linearizeProjections
 source "tests/report_landmarks.m";    % sources report function
 
 global K; global image_rows; global image_cols;
